@@ -95,7 +95,7 @@ document.addEventListener('click', e => {
   e.preventDefault(); saltar(() => { history.pushState(null, '', l.hash); alvo.scrollIntoView({ behavior: 'instant' }); alvo.tabIndex = -1; alvo.focus({ preventScroll: true }); });
 });
 // Dentro da página quem reposiciona é o site; ao sair ou recarregar, volta a ser o navegador
-addEventListener('load', () => setTimeout(() => { history.scrollRestoration = 'manual'; }, 300)); addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); addEventListener('pageshow', e => { if (e.persisted) history.scrollRestoration = 'manual'; });
+const assume = () => setTimeout(() => { history.scrollRestoration = 'manual'; }, 300); document.readyState === 'complete' ? assume() : addEventListener('load', assume); addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); addEventListener('pageshow', e => { if (e.persisted) history.scrollRestoration = 'manual'; });
 // Botão voltar do celular: retorna à seção anterior com o mesmo corte
 addEventListener('popstate', () => {
   const alvo = document.getElementById(location.hash.slice(1)) || $('#inicio');
@@ -103,9 +103,9 @@ addEventListener('popstate', () => {
   if (Math.abs(alvo.getBoundingClientRect().top) < innerHeight * 1.2) alvo.scrollIntoView(); else saltar(() => alvo.scrollIntoView({ behavior: 'instant' }));
 });
 // Qualidade durante o movimento, da melhor para a mais leve: [definição, folhas]
-const NIVEIS = [[1, 1], [.85, .7], [.72, .5], [.6, .35]]; let nivel = 0, calmo = false, visto = '', textos = [], chegada = 0;
+const NIVEIS = [[1, 1], [.85, .7], [.72, .5], [.6, .35]]; let nivel = 0, arrastado = 0, calmo = false, visto = '', textos = [], chegada = 0;
 function pintar(agora) {
-  quadro = 0; mudou();
+  cancelAnimationFrame(quadro); quadro = 1; mudou(); quadro = 0; // uma rotina só: duas juntas desenhariam a casa em dobro
   // parada, a casa só tem água e folhas mexendo: 30 quadros bastam e a placa descansa
   if (calmo && antes && agora - antes < 28 && !arrasta && (h.on ? h.s === h.alvo && !h.puxa : Math.abs(rolagem() - atual.p) < .0015)) return pedir(); const dt = antes ? Math.min(.1, (agora - antes) / 1000) : 0, livre = !semMovimento.matches; let alvo = h.on ? 0 : rolagem();
   if (h.on) { andar(dt, livre); alvo = atual.p = posicao(); atual.v = 0; } else if (!livre) alvo = 2 * Math.round(Math.max(0, alvo - .5) / 2) + .5;
@@ -122,11 +122,17 @@ function pintar(agora) {
   if (h.on) { const c = Math.round(h.s); if (raiz.dataset.cena !== `${c}`) { raiz.dataset.cena = c; raiz.classList.toggle('na-ultima', c === ULTIMA); passos.forEach((s, i) => s.classList.toggle('agora', i === c)); } }
   // Aparelho que não acompanha: desce um nível de qualidade. A definição volta inteira ao parar
   if (andando && !vinhaCalmo && real > .004 && real < .4) { lento = lento * .95 + Math.min(real, .034) * .05; /* um soluço isolado não conta: só lentidão repetida */ if (lento > .0205 && nivel < NIVEIS.length - 1) { nivel++; motor?.folhas(NIVEIS[nivel][1]); lento = .0166; } }
+  // Aparelho sem força para 3D (menos de 8 quadros por segundo): vai direto ao nível leve e, se nem assim der, fica com a imagem parada
+  if (motor && andando) { arrastado = real > .12 ? arrastado + 1 : 0; if (arrastado > 4) { arrastado = 0; if (nivel < NIVEIS.length - 1) { nivel = NIVEIS.length - 1; motor.folhas(NIVEIS[nivel][1]); } else { const g = motor.gl; semCasa(); g.getExtension('WEBGL_lose_context')?.loseContext(); } } }
   if (livre && (motor || andando)) pedir();
 }
+const semCasa = () => { motor = null; palco.classList.remove('vivo'); raiz.classList.add('sem-3d'); };
 async function iniciar() {
   try {
-    motor = await criar(canvas); canvas.addEventListener('webglcontextlost', () => { motor = null; palco.classList.remove('vivo'); document.documentElement.classList.add('sem-3d'); });
+    motor = await criar(canvas);
+    // O celular pode descarregar o 3D com o site em segundo plano: mostra a imagem parada e refaz a casa quando ele devolver
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); semCasa(); });
+    canvas.addEventListener('webglcontextrestored', async () => { try { const m = await criar(canvas); m.folhas(NIVEIS[nivel][1]); motor = m; raiz.classList.remove('sem-3d'); antes = 0; visto = ''; textos = []; pintar(performance.now()); palco.classList.add('vivo'); } catch {} });
     mudou(); if (!document.hidden) for (const p of [10.6, 6.5, 4.5]) motor.desenhar(compor(p, 0)); // aquece a placa agora, e não no meio da rolagem
     addEventListener('resize', mudou); addEventListener('scroll', pedir, { passive: true }); document.fonts?.ready.then(tamanho);
     new IntersectionObserver(([x]) => { visivel = x.isIntersecting; antes = 0; pedir(); }).observe(jornada);

@@ -7,9 +7,24 @@
 <meta name="description" content="Projetos de arquitetura e de interiores na Região Norte do Ceará, com estrutura, água, esgoto e elétrica.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#162333">
-<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://gabrielrodrigues.duckdns.org/">
+<meta property="og:title" content="Gabriel Rodrigues | Arquitetura e interiores">
+<meta property="og:description" content="Entre na casa em 3D e veja o que cada projeto resolve antes da obra.">
+<meta property="og:image" content="https://gabrielrodrigues.duckdns.org/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maquete ilustrativa de uma casa: metade pronta, metade só com a estrutura">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="preload" href="fontes/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="modulepreload" href="js/jornada.js">
+<link rel="modulepreload" href="js/motor.js">
+<link rel="modulepreload" href="js/roteiro.js">
+<link rel="modulepreload" href="js/casa.js">
 </head>
 <body>
 <svg hidden>
@@ -96,7 +111,8 @@
     <section class="passo" id="projetos" aria-label="Projetos">
       <div class="fala esq"><div class="bloco">
         <h2>Projetos</h2>
-        <p>Entre na casa. Ela é uma maquete ilustrativa: os projetos reais entram aqui, um por parada.</p>
+        <p>Entre na casa e veja como um projeto mostra cada ambiente antes da obra.</p>
+        <p class="nota">Maquete ilustrativa</p>
       </div></div>
     </section>
     <section class="passo longa">
@@ -144,9 +160,14 @@
       <label class="campo">Em qual cidade?<input type="text" name="cidade" autocomplete="address-level2" maxlength="60"></label>
       <p class="previa"><span>Sua mensagem</span><output id="mensagem"></output></p>
       <div class="chamar">
-        <button class="botao azul" type="submit"><svg><use href="#i-conversa"/></svg>Chamar Gabriel no WhatsApp</button>
+        <a class="botao azul" id="chamar" href="https://wa.me/5588992285461" target="_blank" rel="noopener"><svg><use href="#i-conversa"/></svg>Chamar Gabriel no WhatsApp</a>
       </div>
     </form>
+    <div class="direto">
+      <p>Se preferir, fale direto</p>
+      <a href="https://wa.me/5588992285461" target="_blank" rel="noopener">(88) 99228-5461</a>
+      <a href="https://www.instagram.com/gabrielrodriguesarquitetura/" target="_blank" rel="noopener">@gabrielrodriguesarquitetura</a>
+    </div>
   </section>
 </main>
 
