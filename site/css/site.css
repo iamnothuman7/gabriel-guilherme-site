@@ -138,6 +138,9 @@ legend,.campo{padding:0;font-weight:600}
 .rodape img{width:210px}
 .rodape .apoio{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .rodape .apoio img{width:130px}
+.rodape .autor{grid-column:1/-1;margin-bottom:-16px;font-size:15px;color:#a3acb9}
+.autor a{display:inline-block;padding:13px 0;text-decoration:none}
+.autor a:hover{color:var(--gelo);text-decoration:underline;text-underline-offset:5px}
 .flutuante{position:fixed;z-index:10;right:var(--m);bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:26px;background:var(--gelo);color:var(--azul);font-weight:600;text-decoration:none;box-shadow:0 2px 14px #16233355}
 .flutuante[hidden]{display:none}
 
