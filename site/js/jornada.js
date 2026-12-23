@@ -129,16 +129,17 @@ function pintar(agora) {
 const semCasa = () => { motor = null; palco.classList.remove('vivo'); raiz.classList.add('sem-3d'); };
 async function iniciar() {
   try {
-    motor = await criar(canvas);
+    const novo = await criar(canvas);
     // O celular pode descarregar o 3D com o site em segundo plano: mostra a imagem parada e refaz a casa quando ele devolver
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); semCasa(); });
     canvas.addEventListener('webglcontextrestored', async () => { try { const m = await criar(canvas); m.folhas(NIVEIS[nivel][1]); motor = m; raiz.classList.remove('sem-3d'); antes = 0; visto = ''; textos = []; pintar(performance.now()); palco.classList.add('vivo'); } catch {} });
-    mudou(); if (!document.hidden) for (const p of [10.6, 6.5, 4.5]) motor.desenhar(compor(p, 0)); // aquece a placa agora, e não no meio da rolagem
+    mudou();
     addEventListener('resize', mudou); addEventListener('scroll', pedir, { passive: true }); document.fonts?.ready.then(tamanho);
     new IntersectionObserver(([x]) => { visivel = x.isIntersecting; antes = 0; pedir(); }).observe(jornada);
     document.addEventListener('visibilitychange', () => { antes = 0; pedir(); });
-    pintar(performance.now()); palco.classList.add('vivo');
-    if (!semMovimento.matches && scrollY < 40 && !document.hidden) { // uma passada da divisa na chegada
+    if (!document.hidden) for (const p of [10.6, 6.5, 4.5, 18.5]) await novo.aquecer(compor(p, 0)); // aquece a placa agora, aos poucos, e não no meio da rolagem
+    if (novo.gl.isContextLost()) return; motor = novo; antes = 0; pintar(performance.now()); palco.classList.add('vivo');
+    if (!semMovimento.matches && scrollY < 40 && !mexeu && !document.hidden) { // uma passada da divisa na chegada
       const t0 = performance.now(); chegada = t0 + 3300; const passo = () => { if (mexeu) return; const p = lim((performance.now() - t0 - 700) / 2400, 0, 1); mover(50 + 22 * Math.sin(p * Math.PI * 2) * (1 - p * .5)); if (p < 1) requestAnimationFrame(passo); }; passo(); }
     if (location.hostname === 'localhost') window.casa3d = { ver: p => { const e = compor(p, 1); motor.desenhar(e); return e; }, C, medir, tamanho, motor, atual, h, irPara, nivel: () => nivel };
   } catch (e) { console.warn('Casa em 3D indisponível:', e.message); document.documentElement.classList.add('sem-3d'); }

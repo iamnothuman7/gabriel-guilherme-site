@@ -21,8 +21,8 @@ pedido.addEventListener('submit', e => { e.preventDefault(); chamar.click(); });
 
 // Botão flutuante: aparece depois da abertura e some no contato e no rodapé
 const flut = $('.flutuante'), visiveis = new Set(), casa = $('#jornada');
-const mostra = () => { flut.hidden = document.documentElement.classList.contains('assistida') ? scrollY > casa.offsetHeight * .1 : visiveis.size > 0; };
-const olho = new IntersectionObserver(l => { l.forEach(x => x.isIntersecting ? visiveis.add(x.target) : visiveis.delete(x.target)); mostra(); });
+let olhou = false; const mostra = () => { if (olhou) flut.hidden = document.documentElement.classList.contains('assistida') ? scrollY > casa.offsetHeight * .1 : visiveis.size > 0; };
+const olho = new IntersectionObserver(l => { olhou = true; l.forEach(x => x.isIntersecting ? visiveis.add(x.target) : visiveis.delete(x.target)); mostra(); });
 addEventListener('scroll', mostra, { passive: true }); addEventListener('resize', mostra); mostra();
 ['.inicio', '.noite', '.contato', '.rodape'].forEach(s => olho.observe($(s)));
 
