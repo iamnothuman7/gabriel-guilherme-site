@@ -36,11 +36,18 @@ a{color:inherit}
 .palco canvas,.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .palco canvas{opacity:0;transition:opacity .5s}
 .vivo canvas{opacity:1}
+.vivo .capa{visibility:hidden;transition:visibility 0s .6s}
+.veu{position:fixed;z-index:15;inset:0;background:var(--azul);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+.veu.fechado{opacity:1;visibility:visible;transition:opacity .22s}
 .divisa{position:absolute;inset:0 auto 0 var(--x);width:2px;margin-left:-1px;background:var(--gelo)}
 .divisa span{position:absolute;top:52%;left:50%;width:56px;height:56px;translate:-50% -50%;border-radius:50%;background:var(--gelo);color:var(--azul);display:grid;place-items:center;transition:scale .25s}
 .so-linha .divisa span{scale:0}
 .sem-divisa .divisa{visibility:hidden}
-.passo{position:relative;height:150vh;height:150svh;pointer-events:none}
+.passo{position:relative;height:155vh;height:155svh;pointer-events:none;scroll-margin-top:calc(-18vh - var(--topo))}
+.passo.inicio{scroll-margin-top:0}
+.passo.longa{margin-top:70vh;margin-top:70svh} /* passagens por dentro da casa: mais rolagem, câmera mais calma */
+.passo.longa.extra{margin-top:120vh;margin-top:120svh}
+.passo:focus{outline:none}
 .passo a,.passo.inicio .cena{pointer-events:auto}
 .fala{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:end}
 .fala .bloco{position:relative;width:100%;padding:90px var(--m) max(40px,env(safe-area-inset-bottom));background:linear-gradient(#0f1a2c00,#0f1a2cd9 42%,#0f1a2c)}
