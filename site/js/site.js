@@ -20,8 +20,10 @@ pedido.addEventListener('input', atualiza); atualiza();
 pedido.addEventListener('submit', e => { e.preventDefault(); open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto())}`, '_blank', 'noopener'); });
 
 // Botão flutuante: aparece depois da abertura e some no contato e no rodapé
-const flut = $('.flutuante'), visiveis = new Set();
-const olho = new IntersectionObserver(l => { l.forEach(x => x.isIntersecting ? visiveis.add(x.target) : visiveis.delete(x.target)); flut.hidden = visiveis.size > 0; });
+const flut = $('.flutuante'), visiveis = new Set(), casa = $('#jornada');
+const mostra = () => { flut.hidden = document.documentElement.classList.contains('assistida') ? scrollY > casa.offsetHeight * .1 : visiveis.size > 0; };
+const olho = new IntersectionObserver(l => { l.forEach(x => x.isIntersecting ? visiveis.add(x.target) : visiveis.delete(x.target)); mostra(); });
+addEventListener('scroll', mostra, { passive: true }); addEventListener('resize', mostra); mostra();
 ['.inicio', '.noite', '.contato', '.rodape'].forEach(s => olho.observe($(s)));
 
 // Cabeçalho ganha fundo quando a casa termina

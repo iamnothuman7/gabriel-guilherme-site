@@ -39,9 +39,9 @@ function curva(X, Y, x, manso) {
 
 /* p: posição no roteiro. Cada cena ocupa [2i, 2i+1] parada no texto; [2i+1, 2i+2] é a passagem para a próxima.
    divisa: posição escolhida na abertura (0 a 1). */
-export function estado(p, emPe = false, divisa = .5) {
+export function estado(p, emPe = false, divisa = .5, vida = 1) {
   p = lim(p, 0, C.length * 2 - 1); const i = Math.floor(p / 2), u = p - 2 * i;
-  const pronta = (j, g) => { const c = { ...C[j], ...(emPe ? C[j].v : {}) }; if (c.div === null) c.div = divisa; return girar(c, c.giro * g); };
+  const pronta = (j, g) => { const c = { ...C[j], ...(emPe ? C[j].v : {}) }; if (c.div === null) c.div = divisa; return girar(c, c.giro * g * vida); };
   if (u <= 1) { const c = pronta(i, macio(u) - .5); return { ...c, fundoG: c.g, fundoM: c.m, corTampa: TAMPA }; }
   const a = pronta(i, .5), b = pronta(i + 1, -.5), t = u - 1, f = macio(t), r = {};
   if (!b.via.length) { // por fora: contorna a casa mantendo a distância

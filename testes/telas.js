@@ -14,8 +14,11 @@ window.telas = async lista => {
     if (d.documentElement.scrollWidth > d.documentElement.clientWidth) saida.push(t + ' rolagem lateral');
     const P = [...d.querySelectorAll('.passo')], fl = $('.flutuante');
     for (let i = 0; i < P.length; i++) {
-      const s = P[i], r = s.getBoundingClientRect(); w.scrollTo(0, r.top + w.scrollY + (r.height - A) * .5); await espera(i && i < P.length - 1 ? 60 : 350);
-      const topo = $('.topo').getBoundingClientRect(), f = fl.hidden ? null : fl.getBoundingClientRect();
+      const s = P[i]; if (w.casa3d.h.on) { w.scrollTo(0, 0); w.casa3d.h.s = w.casa3d.h.alvo = i; d.dispatchEvent(new Event('visibilitychange')); await espera(i ? 90 : 350); } else { const r = s.getBoundingClientRect(); w.scrollTo(0, r.top + w.scrollY + (r.height - A) * .5); await espera(i && i < P.length - 1 ? 60 : 350); }
+      for (let k = 0; k < 40 && i && i < P.length - 1 && !fl.getClientRects().length; k++) await espera(100); // o navegador em segundo plano atrasa
+      const topo = $('.topo').getBoundingClientRect(), f = !fl.getClientRects().length ? null : fl.getBoundingClientRect();
+      if (i && i < P.length - 1 && !f) saida.push(`${t} cena ${i} sem botão do WhatsApp`);
+      const dica = s.querySelector('.deslize'); if (dica?.getClientRects().length) for (const e of s.querySelectorAll('h1,.botao')) if (bate(caixa(dica), caixa(e))) erro(t, 'dica sobre', e);
       for (const e of s.querySelectorAll('h1,h2,p,li,a')) {
         if (!e.getClientRects().length) continue; const b = caixa(e), k = `${t} cena ${i}`;
         if (b.right > d.documentElement.clientWidth + 1 || b.left < 0 || b.bottom > A + 1) erro(k, 'cortado', e);
