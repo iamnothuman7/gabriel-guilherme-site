@@ -19,6 +19,15 @@ a{color:inherit}
   background:var(--gelo);color:var(--azul);font:600 17px/1.2 Manrope,sans-serif;text-decoration:none;cursor:pointer}
 .botao.azul{background:var(--azul);color:var(--gelo)}
 
+/* Barra de rolagem com as cores da marca. Só com mouse: no celular fica a do aparelho, que some sozinha */
+@media(hover:hover) and (pointer:fine){
+  ::-webkit-scrollbar{width:14px;height:14px}
+  ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:var(--azul)}
+  ::-webkit-scrollbar-thumb{min-height:56px;border:4px solid var(--azul);border-radius:7px;background:#8a95a6}
+  ::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{border-width:3px;background:var(--gelo)}
+  @supports not selector(::-webkit-scrollbar){html{scrollbar-color:#8a95a6 var(--azul)}} /* Firefox */
+}
+
 /* Topo */
 .topo{position:fixed;z-index:20;inset:0 0 auto;height:var(--topo);padding:0 var(--m);display:flex;align-items:center;justify-content:space-between;color:var(--gelo);background:var(--azul)}
 .marcas{display:flex;align-items:center;gap:14px;min-height:48px}
