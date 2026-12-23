@@ -1,5 +1,5 @@
 // Números com DDI e DDD, só dígitos. Exemplo: '5588900000000'. Vazio = ainda não recebido.
-const WHATSAPP = { gabriel: '', guilherme: '' };
+const WHATSAPP = { gabriel: '5588992285461', guilherme: '' };
 const NOMES = { gabriel: 'Gabriel', guilherme: 'Guilherme' };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 

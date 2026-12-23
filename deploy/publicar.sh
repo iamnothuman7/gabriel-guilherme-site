@@ -11,7 +11,7 @@ else SHA=$(printf '%s\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$SHA" ] || { echo "O GitHub não confirmou o envio."; exit 1; }
 git archive "$SHA:site" | ssh -i "$CHAVE" -o IdentitiesOnly=yes -o BatchMode=yes "$SERVIDOR" "set -e
   D=$BASE/versoes/$SHA
-  if [ ! -d \$D ]; then mkdir -p \$D.parte; tar -x -C \$D.parte; test -f \$D.parte/index.html; chmod -R a+rX \$D.parte; mv \$D.parte \$D; else cat >/dev/null; fi
+  if [ ! -d \$D ]; then mkdir -p \$D.parte; tar --warning=no-timestamp -x -C \$D.parte; test -f \$D.parte/index.html; chmod -R a+rX \$D.parte; mv \$D.parte \$D; else cat >/dev/null; fi
   A=\$(readlink $BASE/atual || true)
   ln -sfn \$D $BASE/novo; mv -T $BASE/novo $BASE/atual
   echo \"No ar: $SHA\"
