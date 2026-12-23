@@ -4,7 +4,7 @@ Site estático de arquitetura e interiores. Guilherme Melo (energia solar) apare
 
 - `site/`: o site. Para abrir: `python -m http.server 5540 --bind 127.0.0.1 --directory site`
 - WhatsApp do Gabriel: o link aparece duas vezes (e o número escrito, uma) em `site/index.html` (`wa.me/...`), com DDI e DDD.
-- `site/img/compartilhar.jpg`: a imagem que aparece ao mandar o link. O endereço do site está nas linhas `og:` do `index.html`: troque quando houver domínio próprio.
+- `site/img/compartilhar.jpg`: a imagem que aparece ao mandar o link. O endereço do site está nas linhas `canonical` e `og:` do `index.html`, em `robots.txt` e em `sitemap.xml`: troque nos três quando houver domínio próprio.
 - `site/js/casa.js`: o modelo da casa (peças em metros). `motor.js` desenha; `roteiro.js` tem as cenas e o caminho da câmera; `jornada.js` liga a rolagem a ele. No celular e no tablet a rolagem é assistida: cada rolada leva até a próxima seção (classe `assistida`). No computador é a rolagem comum.
 - `testes/roteiro.mjs`: **mexeu em `roteiro.js` ou `casa.js`? Rode `node testes/roteiro.mjs`.** Ele acusa parede atravessada, tranco e giro rápido demais.
 - `testes/fluidez.js`: mede quadros perdidos na rolagem. Mexeu em `motor.js`? O alvo é zero num PC simples (Radeon 610M, 1366 × 768).
