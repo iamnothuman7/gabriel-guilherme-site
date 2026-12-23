@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gabriel Rodrigues e Guilherme Melo | Arquitetura e engenharia</title>
+<meta name="description" content="Projetos de arquitetura, interiores, estrutura, instalações e energia solar na Região Norte do Ceará.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#162333">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-lados" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4M2 12h20M6 8l-4 4 4 4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-conversa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+</svg>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+  <a class="marcas" href="#inicio" aria-label="Gabriel Rodrigues e Guilherme Melo, voltar ao início">
+    <img src="img/gabriel-simbolo.webp" alt="" width="858" height="765">
+    <img src="img/guilherme-simbolo.webp" alt="" width="900" height="899">
+  </a>
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu"><svg><use href="#i-menu"/></svg><span>Menu</span></button>
+  <nav id="menu" class="menu" aria-label="Principal">
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <div class="jornada" id="jornada">
+    <div class="palco" id="palco">
+      <picture class="capa">
+        <source media="(orientation:portrait)" srcset="img/capa-v.webp" width="900" height="1600">
+        <img src="img/capa.webp" alt="Maquete ilustrativa de uma casa de dois andares: metade pronta, metade só com pilares, vigas e lajes" width="1600" height="1000" fetchpriority="high">
+      </picture>
+      <canvas id="casa" aria-hidden="true"></canvas>
+      <div class="divisa" aria-hidden="true"><span><svg><use href="#i-lados"/></svg></span></div>
+    </div>
+    <section class="passo inicio" id="inicio" aria-label="Início">
+      <div class="fala cena" id="cena">
+        <p class="lado lado-g"><span>O que<br>você vê</span></p>
+        <p class="lado lado-m"><span>O que<br>segura</span></p>
+        <input class="regua" type="range" min="0" max="100" value="50" aria-label="Comparar a casa pronta com a estrutura dela">
+        <div class="abertura">
+          <h1>Arquitetura e engenharia no mesmo projeto</h1>
+          <a class="botao" href="#contato"><svg><use href="#i-conversa"/></svg>Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+    <section class="passo gabriel" id="sobre" aria-labelledby="t-gabriel">
+      <div class="fala esq"><div class="bloco">
+        <h2 id="t-gabriel"><span class="so-leitor">Sobre </span>Gabriel<br>Rodrigues</h2>
+        <p>Faz projetos de arquitetura e de interiores na Região Norte do Ceará. Também trabalha com projeto estrutural, hidrossanitário e elétrico.</p>
+        <a class="perfil" href="https://www.instagram.com/gabrielrodriguesarquitetura/" target="_blank" rel="noopener">@gabrielrodriguesarquitetura</a>
+      </div></div>
+    </section>
+    <section class="passo guilherme" aria-labelledby="t-guilherme">
+      <div class="fala dir"><div class="bloco">
+        <h2 id="t-guilherme"><span class="so-leitor">Sobre </span>Guilherme<br>Melo</h2>
+        <p>É projetista e técnico em sistemas de energia renovável. Cursa Engenharia Civil na FACIB.</p>
+        <a class="perfil" href="https://www.instagram.com/guilherrmemelo.eng/" target="_blank" rel="noopener">@guilherrmemelo.eng</a>
+      </div></div>
+    </section>
+    <section class="passo arq" id="servicos" aria-label="Serviços">
+      <div class="fala esq"><div class="bloco">
+        <h2>Arquitetônico</h2>
+        <p>Define os ambientes, a circulação e a entrada de luz e vento antes de a obra começar.</p>
+      </div></div>
+    </section>
+    <section class="passo arq" >
+      <div class="fala dir"><div class="bloco">
+        <h2>Interiores</h2>
+        <p>Resolve móveis, materiais, cores e iluminação de cada ambiente.</p>
+      </div></div>
+    </section>
+    <section class="passo eng" >
+      <div class="fala esq"><div class="bloco">
+        <h2>Estrutural</h2>
+        <p>Dimensiona fundação, pilares, vigas e lajes para levar o peso da casa até o solo.</p>
+      </div></div>
+    </section>
+    <section class="passo eng" >
+      <div class="fala dir"><div class="bloco">
+        <h2>Água, esgoto e elétrica</h2>
+        <p>Marca o caminho dos canos e dos fios antes de as paredes subirem.</p>
+      </div></div>
+    </section>
+    <section class="passo eng" >
+      <div class="fala esq"><div class="bloco">
+        <h2>Energia solar</h2>
+        <p>Calcula quantas placas a casa precisa e onde elas recebem mais sol.</p>
+      </div></div>
+    </section>
+    <section class="passo arq" id="projetos" aria-label="Projetos">
+      <div class="fala esq"><div class="bloco">
+        <h2>Projetos</h2>
+        <p>Entre na casa. Ela é uma maquete ilustrativa: os projetos reais entram aqui, um por parada.</p>
+      </div></div>
+    </section>
+    <section class="passo arq" >
+      <div class="fala dir"><div class="bloco">
+        <h2>Cozinha e jantar</h2>
+        <p>Um ambiente só, aberto para a piscina.</p>
+        <p class="nota">Maquete ilustrativa</p>
+      </div></div>
+    </section>
+    <section class="passo arq" >
+      <div class="fala esq"><div class="bloco">
+        <h2>Quarto principal</h2>
+        <p>Cabeceira de madeira e varanda na frente.</p>
+        <p class="nota">Maquete ilustrativa</p>
+      </div></div>
+    </section>
+    <section class="passo arq noite" aria-label="Próximo passo">
+      <div class="fala esq"><div class="bloco">
+        <h2>Agora falta a sua</h2>
+        <a class="botao" href="#contato"><svg><use href="#i-conversa"/></svg>Contar o que quero construir</a>
+      </div></div>
+    </section>
+  </div>
+
+  <section class="contato" id="contato" aria-labelledby="t-contato">
+    <h2 id="t-contato">Conte o que você quer construir</h2>
+    <form id="pedido" novalidate>
+      <fieldset>
+        <legend>O que você quer fazer?</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="tipo" value="construir do zero" checked><span>Construir do zero</span></label>
+          <label><input type="radio" name="tipo" value="reformar"><span>Reformar</span></label>
+          <label><input type="radio" name="tipo" value="fazer um projeto de interiores"><span>Interiores</span></label>
+          <label><input type="radio" name="tipo" value="instalar energia solar"><span>Energia solar</span></label>
+        </div>
+      </fieldset>
+      <label class="campo">Em qual cidade?<input type="text" name="cidade" autocomplete="address-level2" maxlength="60"></label>
+      <p class="previa"><span>Sua mensagem</span><output id="mensagem"></output></p>
+      <div class="chamar">
+        <button class="botao azul" type="submit" value="gabriel"><svg><use href="#i-conversa"/></svg>Chamar Gabriel</button>
+        <button class="botao verde" type="submit" value="guilherme"><svg><use href="#i-conversa"/></svg>Chamar Guilherme</button>
+      </div>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="rodape">
+  <img src="img/gabriel-logo.webp" alt="Gabriel Rodrigues, Arquitetura e Edificações" width="900" height="623" loading="lazy">
+  <img src="img/guilherme-logo.webp" alt="Guilherme Melo, Engenharia e Projetos" width="900" height="277" loading="lazy">
+  <p>Região Norte do Ceará</p>
+</footer>
+
+<a class="flutuante" href="#contato" hidden><svg><use href="#i-conversa"/></svg><span>WhatsApp</span></a>
+<script src="js/site.js" type="module"></script>
+</body>
+</html>
