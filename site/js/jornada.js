@@ -70,12 +70,12 @@ const ajeitar = () => { clearTimeout(assenta); if (h.on) assenta = setTimeout(()
 addEventListener('scroll', ajeitar, { passive: true });
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', e => { rato = [e.clientX / innerWidth - .5, e.clientY / innerHeight - .5]; pedir(); }, { passive: true });
 
-let motor = null, atual = { p: 0, v: 0, x: 0, y: 0 }, parou = 0, veuAtivo = false, antes = 0, quadro = 0, escala = 1, lento = 0, visivel = true;
+let motor = null, atual = { p: 0, v: 0, x: 0, y: 0 }, parou = 0, veuAtivo = false, antes = 0, quadro = 0, lento = .0166, visivel = true;
 const pedir = () => { if ((motor || h.on) && !quadro && visivel) quadro = requestAnimationFrame(pintar); };
-const tamanho = () => { medir(); telar(1); antes = 0; pedir(); };
+const tamanho = () => { medir(); telar(); antes = 0; pedir(); };
 // No celular a barra de endereço some e volta durante a rolagem: isso não pode mexer na câmera
 let medida = ''; const mudou = () => { const m = `${palco.clientWidth}x${palco.offsetHeight}`; if (m !== medida) { medida = m; tamanho(); } };
-const telar = q => { const d = Math.min(devicePixelRatio || 1, 2) * q, w = Math.round(palco.clientWidth * d), h = Math.round(palco.offsetHeight * d), k = Math.min(1, Math.sqrt(2.6e6 / (w * h))); if (canvas.width !== (w * k | 0) || canvas.height !== (h * k | 0)) { canvas.width = w * k | 0; canvas.height = h * k | 0; } };
+const telar = () => { const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(palco.clientWidth * d), h = Math.round(palco.offsetHeight * d), k = Math.min(1, Math.sqrt(2.6e6 / (w * h))); if (canvas.width !== (w * k | 0) || canvas.height !== (h * k | 0)) { canvas.width = w * k | 0; canvas.height = h * k | 0; } };
 function compor(p, t, px = 0, py = 0) {
   const e = estado(p, emPe, usuario / 100, h.on ? 0 : 1), g = px * .05 + (h.on ? Math.sin(t * .45) * .012 : 0), d = e.eye.map((v, j) => v - e.tgt[j]), c = Math.cos(g), n = Math.sin(g);
   e.eye = [e.tgt[0] + d[0] * c + d[2] * n, e.tgt[1] + d[1] * (1 - py * .06), e.tgt[2] - d[0] * n + d[2] * c]; e.t = t; e.divisa = e.div;
@@ -94,39 +94,47 @@ document.addEventListener('click', e => {
   if (!alvo || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(alvo.getBoundingClientRect().top) < innerHeight * 1.2) return;
   e.preventDefault(); saltar(() => { history.pushState(null, '', l.hash); alvo.scrollIntoView({ behavior: 'instant' }); alvo.tabIndex = -1; alvo.focus({ preventScroll: true }); });
 });
+// Dentro da página quem reposiciona é o site; ao sair ou recarregar, volta a ser o navegador
+addEventListener('load', () => setTimeout(() => { history.scrollRestoration = 'manual'; }, 300)); addEventListener('pagehide', () => { history.scrollRestoration = 'auto'; }); addEventListener('pageshow', e => { if (e.persisted) history.scrollRestoration = 'manual'; });
 // Botão voltar do celular: retorna à seção anterior com o mesmo corte
 addEventListener('popstate', () => {
   const alvo = document.getElementById(location.hash.slice(1)) || $('#inicio');
   if (h.on) { const i = passos.indexOf(alvo); if (i >= 0) abrirCena(i); else aoContato(); return; }
   if (Math.abs(alvo.getBoundingClientRect().top) < innerHeight * 1.2) alvo.scrollIntoView(); else saltar(() => alvo.scrollIntoView({ behavior: 'instant' }));
 });
+// Qualidade durante o movimento, da melhor para a mais leve: [definição, folhas]
+const NIVEIS = [[1, 1], [.85, .7], [.72, .5], [.6, .35]]; let nivel = 0, calmo = false, visto = '', textos = [], chegada = 0;
 function pintar(agora) {
-  mudou(); quadro = 0; const dt = antes ? Math.min(.1, (agora - antes) / 1000) : 0, livre = !semMovimento.matches; let alvo = h.on ? 0 : rolagem();
+  quadro = 0; mudou();
+  // parada, a casa só tem água e folhas mexendo: 30 quadros bastam e a placa descansa
+  if (calmo && antes && agora - antes < 28 && !arrasta && (h.on ? h.s === h.alvo && !h.puxa : Math.abs(rolagem() - atual.p) < .0015)) return pedir(); const dt = antes ? Math.min(.1, (agora - antes) / 1000) : 0, livre = !semMovimento.matches; let alvo = h.on ? 0 : rolagem();
   if (h.on) { andar(dt, livre); alvo = atual.p = posicao(); atual.v = 0; } else if (!livre) alvo = 2 * Math.round(Math.max(0, alvo - .5) / 2) + .5;
   if (h.on) ; else if (!livre || !antes) { atual.p = alvo; atual.v = 0; } else { // mola sem balanço: arranca e para com suavidade
-    const w = 8, d = atual.p - alvo, q = (atual.v + w * d) * dt, x = Math.exp(-w * dt); atual.v = (atual.v - w * q) * x; atual.p = alvo + (d + q) * x; }
+    const w = 10, d = atual.p - alvo, q = (atual.v + w * d) * dt, x = Math.exp(-w * dt); atual.v = (atual.v - w * q) * x; atual.p = alvo + (d + q) * x; }
   if (!h.on && livre && antes && Math.abs(alvo - atual.p) > 4) saltar();
   const k = antes ? 1 - Math.exp(-dt * 5) : 1; atual.x += (rato[0] - atual.x) * k; atual.y += (rato[1] - atual.y) * k; const real = antes ? (agora - antes) / 1000 : 0; antes = agora;
-  const andando = livre && (h.on ? h.puxa || h.s !== h.alvo : Math.abs(alvo - atual.p) > .0015); if (andando) parou = agora; const nitido = agora - parou > 160; telar(nitido ? 1 : escala);
-  const e = compor(atual.p, livre ? agora / 1000 % 600 : 0, atual.x, atual.y); motor?.desenhar(e);
-  const x = lim(e.div, 0, 1); palco.style.setProperty('--x', x * 100 + '%'); cena.style.setProperty('--x', x * 100 + '%'); palco.classList.toggle('sem-divisa', x < .002 || x > .998); palco.classList.toggle('so-linha', atual.p > 1.04);
+  const andando = livre && (h.on ? h.puxa || h.s !== h.alvo : Math.abs(alvo - atual.p) > .0015); if (andando) parou = agora; const nitido = agora - parou > 450; const vinhaCalmo = calmo; calmo = nitido && agora > chegada && Math.abs(rato[0] - atual.x) + Math.abs(rato[1] - atual.y) < .004;
+  const e = compor(atual.p, livre ? agora / 1000 % 600 : 0, atual.x, atual.y); motor?.desenhar(e, nitido ? 1 : NIVEIS[nivel][0]);
+  const x = lim(e.div, 0, 1), marca = `${(x * 100).toFixed(2)}%${atual.p > 1.04}`; // só mexe na página quando algo mudou
+  if (marca !== visto) { visto = marca; const v = (x * 100).toFixed(2) + '%'; palco.style.setProperty('--x', v); cena.style.setProperty('--x', v); palco.classList.toggle('sem-divisa', x < .002 || x > .998); palco.classList.toggle('so-linha', atual.p > 1.04); }
   // o texto sai antes de a câmera acelerar e entra quando ela está chegando
-  passos.forEach((s, i) => { const d = Math.max(0, 2 * i - atual.p, atual.p - 2 * i - 1); s.firstElementChild.style.opacity = +(1 - macio(lim(d / .36, 0, 1))).toFixed(3); });
+  passos.forEach((s, i) => { const d = Math.max(0, 2 * i - atual.p, atual.p - 2 * i - 1); const o = +(1 - macio(lim(d / .36, 0, 1))).toFixed(3); if (textos[i] !== o) textos[i] = s.firstElementChild.style.opacity = o; });
   if (h.on) { const c = Math.round(h.s); if (raiz.dataset.cena !== `${c}`) { raiz.dataset.cena = c; raiz.classList.toggle('na-ultima', c === ULTIMA); passos.forEach((s, i) => s.classList.toggle('agora', i === c)); } }
-  // Aparelho que não acompanha: menos definição só durante o movimento, nitidez total ao parar
-  if (andando && real > .008 && real < .075) { lento = lento * .93 + real * .07; if (lento > .03 && escala > .6) { escala = Math.max(.6, escala * .85); lento = .017; } }
-  if (livre && (motor || andando) && (escala === 1 || !nitido)) pedir();
+  // Aparelho que não acompanha: desce um nível de qualidade. A definição volta inteira ao parar
+  if (andando && !vinhaCalmo && real > .004 && real < .4) { lento = lento * .95 + Math.min(real, .034) * .05; /* um soluço isolado não conta: só lentidão repetida */ if (lento > .0205 && nivel < NIVEIS.length - 1) { nivel++; motor?.folhas(NIVEIS[nivel][1]); lento = .0166; } }
+  if (livre && (motor || andando)) pedir();
 }
 async function iniciar() {
   try {
     motor = await criar(canvas); canvas.addEventListener('webglcontextlost', () => { motor = null; palco.classList.remove('vivo'); document.documentElement.classList.add('sem-3d'); });
-    mudou(); addEventListener('resize', mudou); addEventListener('scroll', pedir, { passive: true }); document.fonts?.ready.then(tamanho);
+    mudou(); if (!document.hidden) for (const p of [10.6, 6.5, 4.5]) motor.desenhar(compor(p, 0)); // aquece a placa agora, e não no meio da rolagem
+    addEventListener('resize', mudou); addEventListener('scroll', pedir, { passive: true }); document.fonts?.ready.then(tamanho);
     new IntersectionObserver(([x]) => { visivel = x.isIntersecting; antes = 0; pedir(); }).observe(jornada);
     document.addEventListener('visibilitychange', () => { antes = 0; pedir(); });
     pintar(performance.now()); palco.classList.add('vivo');
     if (!semMovimento.matches && scrollY < 40 && !document.hidden) { // uma passada da divisa na chegada
-      const t0 = performance.now(), passo = () => { if (mexeu) return; const p = lim((performance.now() - t0 - 700) / 2400, 0, 1); mover(50 + 22 * Math.sin(p * Math.PI * 2) * (1 - p * .5)); if (p < 1) requestAnimationFrame(passo); }; passo(); }
-    if (location.hostname === 'localhost') window.casa3d = { ver: p => { const e = compor(p, 1); motor.desenhar(e); return e; }, C, medir, tamanho, motor, atual, h, irPara };
+      const t0 = performance.now(); chegada = t0 + 3300; const passo = () => { if (mexeu) return; const p = lim((performance.now() - t0 - 700) / 2400, 0, 1); mover(50 + 22 * Math.sin(p * Math.PI * 2) * (1 - p * .5)); if (p < 1) requestAnimationFrame(passo); }; passo(); }
+    if (location.hostname === 'localhost') window.casa3d = { ver: p => { const e = compor(p, 1); motor.desenhar(e); return e; }, C, medir, tamanho, motor, atual, h, irPara, nivel: () => nivel };
   } catch (e) { console.warn('Casa em 3D indisponível:', e.message); document.documentElement.classList.add('sem-3d'); }
 }
 modo(); telaDeToque.addEventListener('change', modo);

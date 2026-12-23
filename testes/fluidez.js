@@ -1,0 +1,7 @@
+// Mede quadros perdidos numa rolagem do começo ao fim. Cole no console da página local (aba visível) e rode: await fluidez(14, 100)
+window.fluidez = async (seg = 14, passo) => {
+  const T = [], ruins = [], longas = []; const po = new PerformanceObserver(l => l.getEntries().forEach(e => longas.push([Math.round(e.startTime), Math.round(e.duration)]))); po.observe({ type: 'longtask' }); let u = 0, vivo = true; const k = t => { if (u) { T.push(t - u); if (t - u > 20) ruins.push([+casa3d.atual.p.toFixed(1), Math.round(t - u), Math.round(t)]); } u = t; if (vivo) requestAnimationFrame(k); }; requestAnimationFrame(k);
+  document.documentElement.style.scrollBehavior = 'auto'; const fim = document.querySelector('#contato').offsetTop - innerHeight, t0 = performance.now();
+  while (performance.now() - t0 < seg * 1000) { const f = (performance.now() - t0) / seg / 1000; scrollTo(0, passo ? Math.floor(f * fim / passo) * passo : f * fim); await new Promise(r => requestAnimationFrame(r)); }
+  vivo = false; T.sort((a, b) => a - b); po.disconnect(); return { longas: longas.join(' | '), visivel: !document.hidden, quadros: T.length, mediana: +T[T.length >> 1].toFixed(1), p95: +T[T.length * .95 | 0].toFixed(1), p99: +T[T.length * .99 | 0].toFixed(1), pior: +T.at(-1).toFixed(1), perdidos: ruins.length, ruins: ruins.slice(0, 40).join(' | '), nivel: casa3d.nivel?.(), canvas: document.querySelector('#casa').width };
+};
