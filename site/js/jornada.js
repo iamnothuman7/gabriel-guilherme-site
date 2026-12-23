@@ -42,7 +42,12 @@ function saltar(acao) {
 }
 document.addEventListener('click', e => {
   const l = e.target.closest('a[href^="#"]'), alvo = l && document.getElementById(l.hash.slice(1)); if (!alvo || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(alvo.getBoundingClientRect().top) < innerHeight * 1.2) return;
-  e.preventDefault(); saltar(() => { alvo.scrollIntoView({ behavior: 'instant' }); history.pushState(null, '', l.hash); alvo.tabIndex = -1; alvo.focus({ preventScroll: true }); });
+  e.preventDefault(); saltar(() => { history.pushState(null, '', l.hash); alvo.scrollIntoView({ behavior: 'instant' }); alvo.tabIndex = -1; alvo.focus({ preventScroll: true }); });
+});
+// Botão voltar do celular: retorna à seção anterior com o mesmo corte
+addEventListener('popstate', () => {
+  const alvo = document.getElementById(location.hash.slice(1)) || $('#inicio');
+  if (Math.abs(alvo.getBoundingClientRect().top) < innerHeight * 1.2) alvo.scrollIntoView(); else saltar(() => alvo.scrollIntoView({ behavior: 'instant' }));
 });
 function pintar(agora) {
   mudou(); quadro = 0; const dt = antes ? Math.min(.1, (agora - antes) / 1000) : 0, livre = !semMovimento.matches; let alvo = rolagem(); if (!livre) alvo = 2 * Math.round(Math.max(0, alvo - .5) / 2) + .5;
