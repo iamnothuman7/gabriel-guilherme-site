@@ -123,10 +123,10 @@ function pintar(agora) {
   // Aparelho que não acompanha: desce um nível de qualidade. A definição volta inteira ao parar
   if (andando && !vinhaCalmo && real > .004 && real < .4) { lento = lento * .95 + Math.min(real, .034) * .05; /* um soluço isolado não conta: só lentidão repetida */ if (lento > .0205 && nivel < NIVEIS.length - 1) { nivel++; motor?.folhas(NIVEIS[nivel][1]); lento = .0166; } }
   // Aparelho sem força para 3D (menos de 8 quadros por segundo): vai direto ao nível leve e, se nem assim der, fica com a imagem parada
-  if (motor && andando) { arrastado = real > .12 ? arrastado + 1 : 0; if (arrastado > 4) { arrastado = 0; if (nivel < NIVEIS.length - 1) { nivel = NIVEIS.length - 1; motor.folhas(NIVEIS[nivel][1]); } else { const g = motor.gl; semCasa(); g.getExtension('WEBGL_lose_context')?.loseContext(); } } }
+  if (motor && andando) { arrastado = real > .12 ? arrastado + 1 : 0; if (arrastado > 4) { arrastado = 0; if (nivel < NIVEIS.length - 1) { nivel = NIVEIS.length - 1; motor.folhas(NIVEIS[nivel][1]); } else if (motor.custo(e) > 70) { const g = motor.gl; semCasa(); g.getExtension('WEBGL_lose_context')?.loseContext(); } /* placa boa e quadros raros: é o navegador ocupado ou em segundo plano, e passa */ } }
   if (livre && (motor || andando)) pedir();
 }
-const semCasa = () => { motor = null; palco.classList.remove('vivo'); raiz.classList.add('sem-3d'); };
+const semCasa = () => { motor = null; palco.classList.remove('vivo'); raiz.classList.add('sem-3d'); for (const x of [palco, cena]) x.style.removeProperty('--x'); visto = ''; };
 async function iniciar() {
   try {
     const novo = await criar(canvas);

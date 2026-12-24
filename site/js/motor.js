@@ -159,5 +159,7 @@ export async function criar(canvas, base = '') {
   await prontos;
   // desenha uma vez, sem mostrar, e só volta quando a placa terminou
   const aquecer = async e => { desenhar(e, .4); const f = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush(); for (let i = 0; i < 150 && g.clientWaitSync(f, 0, 0) === g.TIMEOUT_EXPIRED; i++) await pausa(12); g.deleteSync(f); await pausa(0); };
-  return { desenhar, aquecer, gl: g, folhas: v => { folhagem = v; } };
+  // tempo real de um desenho leve, em ms, esperando a placa terminar
+  const custo = e => { const p = new Uint8Array(4), ler = () => { g.bindFramebuffer(g.READ_FRAMEBUFFER, limpo); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, p); g.bindFramebuffer(g.READ_FRAMEBUFFER, null); }; ler(); const t = performance.now(); desenhar(e, .6); ler(); return performance.now() - t; };
+  return { desenhar, aquecer, custo, gl: g, folhas: v => { folhagem = v; } };
 }
