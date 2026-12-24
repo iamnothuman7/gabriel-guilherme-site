@@ -72,6 +72,9 @@ a{color:inherit}
 .cores{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:17px;font-weight:600}
 .cores li{display:flex;align-items:center;gap:9px}
 .cores li::before{content:"";width:22px;height:6px;border-radius:3px;background:var(--c)}
+.faz{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;max-width:30em;font-size:16px;font-weight:600;line-height:1.5}
+.faz li{display:flex;align-items:center;gap:8px}
+.faz li::before{content:"";width:6px;height:6px;background:currentColor;opacity:.7}
 .agua{--c:#5fc3f2}.esgoto{--c:#7fe0a0}.energia{--c:#ffd04f}
 
 /* Abertura */
@@ -239,3 +242,23 @@ legend,.campo{padding:0;font-weight:600}
 @media(max-width:374px){.marcas{gap:10px}.marcas img{height:28px}.marcas span{font-size:16px}.abre-menu{gap:8px;padding-left:8px}}
 /* Em pé, o nome fica embaixo da casa: a linha termina antes dele */
 @media(orientation:portrait){.divisa{background:linear-gradient(var(--gelo) 60%,#f7f7fa00 70%)}}
+/* seção do Guilherme: a lista de serviços inteira também em tela baixa e no celular deitado */
+@media(max-width:599px) and (max-height:680px) and (orientation:portrait){
+  .guilherme .fala .bloco{padding-top:36px;padding-bottom:14px}
+  .guilherme .fala .bloco p{padding-right:0;margin-top:8px;font-size:15px;line-height:1.4}
+  .faz{gap:1px 12px;margin-top:8px;font-size:15px;line-height:1.4}
+  .faz li{gap:6px}
+  .guilherme .perfil{margin-top:2px}
+}
+@media(min-height:501px) and (max-height:700px) and (min-width:600px) and (orientation:landscape){
+  .guilherme .fala h2{font-size:44px}
+  .guilherme .fala .bloco p{margin-top:12px}
+}
+@media(max-height:500px) and (min-width:480px) and (orientation:landscape){
+  .guilherme .fala.dir .bloco{width:100%;padding:var(--topo) var(--m) 0;display:grid;grid-template-columns:1fr 1.3fr;column-gap:20px;align-content:center;align-items:start;background:linear-gradient(270deg,#0e211ff2,#0e211fe0 70%,#0e211fb8)}
+  .guilherme .fala h2{grid-area:1/1;font-size:clamp(32px,5.4vw,46px)}
+  .guilherme .fala .bloco p{grid-area:2/1;padding-right:0}
+  .guilherme .fala .bloco p+p{grid-area:1/2;align-self:end}
+  .guilherme .faz{grid-area:2/2/4/3;display:block;margin-top:8px;font-size:15px;line-height:1.4}
+  .guilherme .perfil{grid-area:3/1;justify-self:start}
+}
