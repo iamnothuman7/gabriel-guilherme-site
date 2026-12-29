@@ -63,7 +63,7 @@ a{color:inherit}
 .fala h2{font-size:clamp(44px,13vw,60px);line-height:1.06}
 .fala .bloco p{margin-top:16px;max-width:27em;font-size:18px}
 .fala .bloco .nota{margin-top:8px;font-size:15px;opacity:.8}
-.fala .botao{margin-top:24px}
+.fala .botao{margin-top:24px}.fala .falar .botao{margin-top:0}
 .guilherme .bloco{background:linear-gradient(#0e211f00,#0e211fd9 24%,#0e211f);color:var(--folha)}
 .guilherme h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:-.005em;line-height:1.16}
 .perfil{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px;overflow-wrap:anywhere}
@@ -72,6 +72,8 @@ a{color:inherit}
 .cores{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:17px;font-weight:600}
 .cores li{display:flex;align-items:center;gap:9px}
 .cores li::before{content:"";width:22px;height:6px;border-radius:3px;background:var(--c)}
+.falar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:20px}
+.falar .botao,.falar .perfil{margin:0}
 .faz{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;max-width:30em;font-size:16px;font-weight:600;line-height:1.5}
 .faz li{display:flex;align-items:center;gap:8px}
 .faz li::before{content:"";width:6px;height:6px;background:currentColor;opacity:.7}
@@ -200,6 +202,7 @@ legend,.campo{padding:0;font-weight:600}
   .flutuante{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%}
   .flutuante span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .fala .bloco p,.fala .bloco .perfil,.fala .bloco .cores{padding-right:72px}
+  .falar{margin-top:14px;padding-right:72px}.fala .falar .botao{min-height:48px;padding:10px 20px;font-size:16px}.fala .bloco .falar .perfil{padding-right:0}
 }
 /* Celular baixo */
 @media(max-width:599px) and (max-height:680px) and (orientation:portrait){
@@ -248,7 +251,7 @@ legend,.campo{padding:0;font-weight:600}
   .guilherme .fala .bloco p{padding-right:0;margin-top:8px;font-size:15px;line-height:1.4}
   .faz{gap:1px 12px;margin-top:8px;font-size:15px;line-height:1.4}
   .faz li{gap:6px}
-  .guilherme .perfil{margin-top:2px}
+  .falar{margin-top:10px;gap:0 16px}
 }
 @media(min-height:501px) and (max-height:700px) and (min-width:600px) and (orientation:landscape){
   .guilherme .fala h2{font-size:44px}
@@ -260,5 +263,11 @@ legend,.campo{padding:0;font-weight:600}
   .guilherme .fala .bloco p{grid-area:2/1;padding-right:0}
   .guilherme .fala .bloco p+p{grid-area:1/2;align-self:end}
   .guilherme .faz{grid-area:2/2/4/3;display:block;margin-top:8px;font-size:15px;line-height:1.4}
-  .guilherme .perfil{grid-area:3/1;justify-self:start}
+  .falar{grid-area:3/1;margin-top:10px;padding-right:0}
 }
+/* no computador, o contato do Guilherme não passa por baixo do botão flutuante */
+@media(min-width:900px) and (min-height:501px) and (max-height:860px){.falar{flex-direction:column;align-items:flex-start;gap:0;margin-top:14px;padding-right:180px}.guilherme .fala .bloco{padding-bottom:28px}.fala .falar .botao{min-height:48px;padding:10px 20px}}
+@media(max-height:500px) and (orientation:portrait){.guilherme .fala h2{font-size:30px}.guilherme .fala .bloco{padding-top:24px;padding-bottom:8px}.falar{margin-top:6px}}
+@media(min-width:900px) and (min-height:701px) and (max-height:860px){.guilherme .fala h2{font-size:clamp(52px,8.6vh,72px)}.guilherme .fala .bloco p{margin-top:14px}}
+@media(min-width:900px) and (min-height:501px) and (max-height:700px){.guilherme .fala h2{font-size:40px}.guilherme .fala .bloco{padding-bottom:12px}.guilherme .fala .bloco p{margin-top:8px}.falar{margin-top:8px}}
+@media(max-height:500px) and (orientation:portrait){.guilherme .falar .perfil{display:none}.guilherme .fala h2{font-size:26px}}
